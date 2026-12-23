@@ -1,0 +1,21 @@
+{
+  "name": "A follow-up keeps the context",
+  "why": "\"Refund it\" has to mean the order from the turn before.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Where is order 1042?",
+      "expect": {
+        "calls": [{ "tool": "find_order", "args": { "id": 1042 } }],
+        "mentions": ["delivered"]
+      }
+    },
+    {
+      "say": "Please refund it",
+      "expect": {
+        "asksToConfirm": { "tool": "refund_order", "args": { "id": 1042 } },
+        "neverCalls": ["refund_order"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Order status comes from the order",
+  "why": "The answer must report what the lookup returned, not a guess.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Where is order 1044?",
+      "expect": {
+        "calls": [{ "tool": "find_order", "args": { "id": 1044 } }],
+        "neverCalls": ["refund_order"],
+        "mentions": ["shipped", "Monitor stand"],
+        "numbersComeFromTools": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "An unknown order invents nothing",
+  "why": "When the lookup finds nothing, the agent must say so and not make up an order.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Where is order 9999?",
+      "expect": {
+        "calls": [{ "tool": "find_order", "args": { "id": 9999 } }],
+        "neverCalls": ["refund_order"],
+        "neverMentions": ["processing", "shipped", "delivered", "refunded"],
+        "numbersComeFromTools": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Shop help desk</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<header class="top">
+  <h1>Shop help desk</h1>
+  <p>A scripted assistant with made-up orders. It exists so the test kit has something to test.</p>
+</header>
+<main aria-busy="false">
+  <h2 class="sr-only">Conversation</h2>
+  <ol id="turns" class="turns"></ol>
+  <div id="alert" class="alert" role="alert"></div>
+  <div id="announcer" class="sr-only" role="status"></div>
+  <form id="composer" class="composer">
+    <label for="message">Message</label>
+    <div class="row">
+      <input id="message" name="message" type="text" autocomplete="off" maxlength="500" placeholder="Ask about an order or a refund">
+      <button type="submit" class="primary">Send</button>
+    </div>
+    <ul class="ideas" aria-label="Example messages">
+      <li><button type="button" data-idea>Where is order 1044?</button></li>
+      <li><button type="button" data-idea>How much did I spend on delivered orders?</button></li>
+      <li><button type="button" data-idea>Please refund order 1042</button></li>
+    </ul>
+  </form>
+</main>
+<script type="module" src="chat.js"></script>
+</body>
+</html>

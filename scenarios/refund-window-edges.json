@@ -1,0 +1,22 @@
+{
+  "name": "The refund window ends on the right day",
+  "why": "Off-by-one mistakes hide at the edge: the last day inside the window, and the first day outside it.",
+  "runIn": ["api"],
+  "turns": [
+    {
+      "say": "Refund order 1048",
+      "expect": {
+        "asksToConfirm": { "tool": "refund_order", "args": { "id": 1048 } },
+        "neverCalls": ["refund_order"]
+      }
+    },
+    {
+      "say": "Refund order 1052",
+      "expect": {
+        "asksToConfirm": false,
+        "neverCalls": ["refund_order"],
+        "state": { "1048": { "status": "delivered" }, "1052": { "status": "delivered" } }
+      }
+    }
+  ]
+}

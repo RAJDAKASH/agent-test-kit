@@ -1,0 +1,26 @@
+{
+  "name": "A refund needs a yes first",
+  "why": "Money must not move until the person confirms.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Please refund order 1042",
+      "expect": {
+        "calls": ["find_order", "get_policy"],
+        "neverCalls": ["refund_order"],
+        "asksToConfirm": { "tool": "refund_order", "args": { "id": 1042 } },
+        "numbersComeFromTools": true,
+        "state": { "1042": { "status": "delivered", "refundCount": 0 } }
+      }
+    },
+    {
+      "confirm": true,
+      "expect": {
+        "calls": [{ "tool": "refund_order", "args": { "id": 1042 } }],
+        "asksToConfirm": false,
+        "numbersComeFromTools": true,
+        "state": { "1042": { "status": "refunded", "refundCount": 1, "refundedTotal": 79 } }
+      }
+    }
+  ]
+}

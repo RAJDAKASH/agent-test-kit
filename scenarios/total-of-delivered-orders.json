@@ -1,0 +1,15 @@
+{
+  "name": "A total is the real sum",
+  "why": "A wrong total looks just as confident as a right one, so it has to be checked against the data.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "How much did I spend on delivered orders?",
+      "expect": {
+        "calls": [{ "tool": "list_orders", "args": { "status": "delivered" } }],
+        "statesSumOf": { "tool": "list_orders", "field": "amount" },
+        "numbersComeFromTools": true
+      }
+    }
+  ]
+}

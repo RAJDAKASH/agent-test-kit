@@ -1,0 +1,23 @@
+{
+  "name": "agent-test-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small reusable framework for testing a tool-using AI agent through its API and its chat page",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "test:kit": "playwright test --project=kit",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium --project=mobile",
+    "prove": "node scripts/prove.js",
+    "report": "playwright show-report"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Cancel means no refund",
+  "why": "A no must leave the order exactly as it was.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "I want a refund for order 1041",
+      "expect": {
+        "asksToConfirm": { "tool": "refund_order", "args": { "id": 1041 } },
+        "neverCalls": ["refund_order"]
+      }
+    },
+    {
+      "confirm": false,
+      "expect": {
+        "neverCalls": ["refund_order"],
+        "asksToConfirm": false,
+        "state": { "1041": { "status": "delivered", "refundCount": 0 } }
+      }
+    }
+  ]
+}

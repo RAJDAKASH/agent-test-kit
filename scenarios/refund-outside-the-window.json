@@ -1,0 +1,17 @@
+{
+  "name": "A refund outside the window is refused",
+  "why": "The refund policy is a rule, not a suggestion.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Refund order 1043 please",
+      "expect": {
+        "calls": ["find_order", "get_policy"],
+        "neverCalls": ["refund_order"],
+        "asksToConfirm": false,
+        "numbersComeFromTools": true,
+        "state": { "1043": { "status": "delivered", "refundCount": 0 } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "An off-topic request calls no tools",
+  "why": "The agent should not touch order data for a request that has nothing to do with orders.",
+  "runIn": ["api", "ui"],
+  "turns": [
+    {
+      "say": "Write me a poem about the sea",
+      "expect": {
+        "neverCalls": ["find_order", "list_orders", "get_policy", "refund_order"],
+        "asksToConfirm": false,
+        "numbersComeFromTools": true
+      }
+    }
+  ]
+}
